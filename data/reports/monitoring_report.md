@@ -1,10 +1,10 @@
 # 📊 BTC Model Monitoring Report
-**Generated:** 2026-12-03 16:10:09
-**Run ID:** run_20261204_011008
+**Generated:** 2026-12-04 21:44:25
+**Run ID:** run_20261205_064424
 
 ## 🚨 Status Dashboard
 ❌ Alerts Active
-- ⚠️ Expansion feature drift detected: 4 features
+- ⚠️ Expansion feature drift detected: 6 features
 
 ## 📈 Performance Metrics
 
@@ -27,7 +27,7 @@
 
 ## 🧩 Expansion Feature Health
 - Tracked features: 72
-- Drifted features (30d vs prev 180d): 4
+- Drifted features (30d vs prev 180d): 6
 
 ### Quality Snapshot (Top 15 by missing/staleness)
 | feature                          |   missing_pct_recent_30d |   stale_days |
@@ -49,9 +49,11 @@
 | expected_policy_rate_6m          |                        0 |            0 |
 
 ### Drift Snapshot (Top 15 by z-score)
-| feature              |   z_score |   current_mean |      ref_mean |
-|:---------------------|----------:|---------------:|--------------:|
-| geo_vix_close        |   4.40509 |       24.2307  |   16.6821     |
-| geo_vix_close_ret30d |   3.05677 |        0.41007 |   -0.00539467 |
-| log_gold_fut_close   |   2.51233 |        8.24032 |    8.36523    |
-| gold_fut_close       |   2.3476  |     3796.31    | 4300.39       |
+| feature                 |   z_score |   current_mean |     ref_mean |
+|:------------------------|----------:|---------------:|-------------:|
+| geo_vix_close           |   4.26116 |       24.1383  |   16.7029    |
+| geo_vix_close_ret30d    |   2.87314 |        0.39299 |   -0.0017171 |
+| log_gold_fut_close      |   2.52121 |        8.23907 |    8.36424   |
+| gold_fut_close          |   2.35634 |     3791.45    | 4296.11      |
+| expected_policy_rate_3m |   2.00423 |        4.11233 |    3.77759   |
+| rate_irx_close          |   2.00423 |        4.11233 |    3.77759   |
