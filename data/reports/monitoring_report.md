@@ -1,6 +1,6 @@
 # 📊 BTC Model Monitoring Report
-**Generated:** 2026-12-12 06:50:32
-**Run ID:** run_20261212_155032
+**Generated:** 2026-12-13 05:25:58
+**Run ID:** run_20261213_142557
 
 ## 🚨 Status Dashboard
 ❌ Alerts Active
@@ -51,8 +51,8 @@
 ### Drift Snapshot (Top 15 by z-score)
 | feature                 |   z_score |   current_mean |   ref_mean |
 |:------------------------|----------:|---------------:|-----------:|
-| geo_vix_close           |   3.059   |       23.925   |   16.935   |
-| log_gold_fut_close      |   2.97823 |        8.21866 |    8.35788 |
-| gold_fut_close          |   2.77714 |     3711.51    | 4268.3     |
-| rate_irx_close          |   2.18194 |        4.16707 |    3.79655 |
-| expected_policy_rate_3m |   2.18194 |        4.16707 |    3.79655 |
+| geo_vix_close           |   3.14856 |       24.117   |   16.9298  |
+| log_gold_fut_close      |   2.95922 |        8.21797 |    8.35699 |
+| gold_fut_close          |   2.76078 |     3708.8     | 4264.54    |
+| rate_irx_close          |   2.17836 |        4.1714  |    3.79948 |
+| expected_policy_rate_3m |   2.17836 |        4.1714  |    3.79948 |
