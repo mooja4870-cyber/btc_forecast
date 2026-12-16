@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T06:51:35.759153",
+  "generated_at": "2026-12-16T22:01:02.950532",
   "rows": 4659,
-  "columns": 208,
+  "columns": 207,
   "flags": {
     "futures_term_structure": true,
     "rates_expectation": true,
