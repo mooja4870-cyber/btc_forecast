@@ -50232,3 +50232,261 @@ Step RC: Reality Check sync
 
 🚀 Reality Check synced with production models successfully.
 ✅ Scheduled run completed successfully at Fri Dec 18 19:25:29 UTC 2026
+============================================================
+Starting Daily Run: Sat Dec 19 17:58:57 UTC 2026
+============================================================
+2026-12-19 17:58:58,066 - INFO - Loaded configuration from /home/runner/work/btc_forecast/btc_forecast/config/config.yaml
+2026-12-19 17:58:59,911 - INFO - Starting Pipeline Run: run_20261220_025859
+2026-12-19 17:58:59,911 - INFO - Step 0: Monitoring & Reporting
+2026-12-19 17:58:59,919 - INFO - Fetching actuals for BTC-USD from 2023-12-31
+2026-12-19 17:59:00,284 - INFO - Updated eval log. Total rows: 354, Rows with actuals: 303
+2026-12-19 17:59:00,475 - INFO - Report generated at data/reports/monitoring_report.md
+2026-12-19 17:59:00,476 - INFO - Step 1: Data Collection
+2026-12-19 17:59:13,518 - INFO - Step 2: Feature Engineering
+2026-12-19 17:59:14,927 - INFO - Step 3: Model Training (Transformer-only)
+2026-12-19 18:30:02,756 - INFO - Updated latest model pointer (relative) -> run_20261220_025859
+2026-12-19 18:30:02,756 - INFO - Step 4: Reality Check Sync
+2026-12-19 18:30:02,913 - INFO - Transformer-only policy active: legacy phase/backtest/promotion steps are skipped.
+2026-12-19 18:30:02,913 - INFO - Pipeline finished successfully. Run ID: run_20261220_025859
+============================================================
+BTC Prediction — Data Collection
+Range: 2014-01-01 to None
+============================================================
+
+[1/8] Collecting market data (yfinance)...
+  ↓ yfinance: btc (BTC-USD)
+  ↓ yfinance: gold (GC=F)
+  ↓ yfinance: oil (CL=F)
+  ↓ yfinance: sp500 (^GSPC)
+  ↓ yfinance: nasdaq (^IXIC)
+  ↓ yfinance: dxy (DX-Y.NYB)
+  ↓ yfinance: krw (KRW=X)
+
+[2/8] Collecting macroeconomic data (FRED)...
+  ↓ FRED: fed_rate (FEDFUNDS)
+  ↓ FRED: cpi (CPIAUCSL)
+  ↓ FRED: m2 (M2SL)
+  ↓ FRED: unemployment (UNRATE)
+  ↓ FRED: gdp (GDP)
+  ↓ FRED: treasury_10y (DGS10)
+
+[3/8] Collecting on-chain data...
+  ↓ Blockchain.com: hash rate
+
+[4/8] Collecting sentiment data...
+  ↓ Alternative.me: Fear & Greed Index
+
+[5/8] Collecting optional futures data...
+  ↓ Optional: futures term-structure source data
+  ↓ yfinance: oil_fut (CL=F)
+  ↓ yfinance: gold_fut (GC=F)
+  ↓ yfinance: corn_fut (ZC=F)
+  ↓ yfinance: wheat_fut (ZW=F)
+
+[6/8] Collecting optional rates expectation data...
+  ↓ Optional: rates expectation proxy data
+  ↓ yfinance: rate_irx (^IRX)
+  ↓ yfinance: rate_fvx (^FVX)
+  ↓ yfinance: rate_tnx (^TNX)
+
+[7/8] Collecting optional geopolitical proxy data...
+  ↓ Optional: geopolitical risk proxy data
+  ↓ yfinance: geo_vix (^VIX)
+  ↓ yfinance: geo_ovx (^OVX)
+
+[8/8] Creating engineered features...
+  ✓ Creating event dummy variables
+  ✓ Creating halving features
+
+Merging all datasets...
+
+✅ Final dataset: 4662 rows × 45 columns
+   Date range: 2014-01-01 — 2026-12-19
+   Columns: ['btc_close', 'btc_volume', 'gold_close', 'gold_volume', 'oil_close', 'oil_volume', 'sp500_close', 'sp500_volume', 'nasdaq_close', 'nasdaq_volume', 'dxy_close', 'dxy_volume', 'krw_close', 'fed_rate', 'cpi', 'm2', 'unemployment', 'gdp', 'treasury_10y', 'hashrate', 'fear_greed', 'oil_fut_close', 'oil_fut_volume', 'gold_fut_close', 'gold_fut_volume', 'corn_fut_close', 'corn_fut_volume', 'wheat_fut_close', 'wheat_fut_volume', 'rate_irx_close', 'rate_fvx_close', 'rate_tnx_close', 'geo_vix_close', 'geo_ovx_close', 'event_covid_crash', 'event_china_btc_ban', 'event_ukraine_war', 'event_luna_terra_crash', 'event_ftx_collapse', 'event_spot_btc_etf', 'event_us_election_2024', 'days_since_halving', 'halving_era', 'days_to_fomc', 'is_fomc_week']
+   Missing values:
+btc_close            185
+btc_volume           185
+gold_close             1
+gold_volume            1
+oil_close              1
+oil_volume             1
+sp500_close            1
+sp500_volume           1
+nasdaq_close           1
+nasdaq_volume          1
+dxy_close              1
+dxy_volume             1
+gdp                   76
+treasury_10y           1
+hashrate               5
+fear_greed          1418
+oil_fut_close          1
+oil_fut_volume         1
+gold_fut_close         1
+gold_fut_volume        1
+corn_fut_close         1
+corn_fut_volume        1
+wheat_fut_close        1
+wheat_fut_volume       1
+rate_irx_close         1
+rate_fvx_close         1
+rate_tnx_close         1
+geo_vix_close          1
+geo_ovx_close          1
+dtype: int64
+
+💾 Saved to /home/runner/work/btc_forecast/btc_forecast/data/processed/merged_dataset.csv
+Feature Engineering:
+  ✓ As-of lag policy
+  ✓ Lag features
+  ✓ Moving averages
+  ✓ Return features
+  ✓ Volatility
+  ✓ RSI
+  ✓ MACD
+  ✓ Bollinger Bands
+  ✓ Cross-asset ratios & correlations
+  ✓ Futures expiry / curve proxies
+  ✓ Rates expectation proxies
+  ✓ Geopolitical risk proxies
+  ✓ Multi-horizon targets (1d, 2d, 3d, 5d, 7d, 15d, 30d, 60d, 90d, 180d, 365d)
+
+✅ Total features: 208
+
+💾 Saved to /home/runner/work/btc_forecast/btc_forecast/data/processed/featured_dataset.csv
+============================================================
+🚀 TRAINING TRANSFORMER MODELS FOR ALL HORIZONS
+Horizons: [1, 2, 3, 5, 7, 15, 30, 60, 90, 180, 365]
+============================================================
+
+Training for Horizon: 1 days...
+  📊 Hold-out val (2025-01-01~2026-12-18, n=717): R²=-0.565, dir=50.3%
+✅ 1d Production Model Trained (15 ep). Loss: 0.001279
+
+Training for Horizon: 2 days...
+  📊 Hold-out val (2025-01-01~2026-12-17, n=716): R²=-0.199, dir=51.2%
+✅ 2d Production Model Trained (15 ep). Loss: 0.001839
+
+Training for Horizon: 3 days...
+  📊 Hold-out val (2025-01-01~2026-12-16, n=715): R²=-0.150, dir=51.3%
+✅ 3d Production Model Trained (14 ep). Loss: 0.002592
+
+Training for Horizon: 5 days...
+  📊 Hold-out val (2025-01-01~2026-12-14, n=713): R²=-0.139, dir=51.6%
+✅ 5d Production Model Trained (15 ep). Loss: 0.003634
+
+Training for Horizon: 7 days...
+  📊 Hold-out val (2025-01-01~2026-12-12, n=711): R²=-0.145, dir=52.5%
+✅ 7d Production Model Trained (14 ep). Loss: 0.004980
+
+Training for Horizon: 15 days...
+  📊 Hold-out val (2025-01-01~2026-12-04, n=703): R²=-0.315, dir=55.8%
+✅ 15d Production Model Trained (12 ep). Loss: 0.009858
+
+Training for Horizon: 30 days...
+  📊 Hold-out val (2025-01-01~2026-11-19, n=688): R²=-0.486, dir=57.1%
+✅ 30d Production Model Trained (3 ep). Loss: 0.024222
+
+Training for Horizon: 60 days...
+  📊 Hold-out val (2025-01-01~2026-10-20, n=658): R²=-0.436, dir=59.5%
+✅ 60d Production Model Trained (2 ep). Loss: 0.046810
+
+Training for Horizon: 90 days...
+  📊 Hold-out val (2025-01-01~2026-09-20, n=628): R²=-0.646, dir=55.6%
+✅ 90d Production Model Trained (1 ep). Loss: 0.083541
+
+Training for Horizon: 180 days...
+  📊 Hold-out val (2025-01-01~2026-06-22, n=538): R²=-0.624, dir=60.5%
+✅ 180d Production Model Trained (1 ep). Loss: 0.155794
+
+Training for Horizon: 365 days...
+  📊 Hold-out val (2025-01-01~2025-12-19, n=353): R²=-10.546, dir=99.4%
+✅ 365d Production Model Trained (4 ep). Loss: 0.105977
+
+🎉 All Transformer models trained and saved.
+============================================================
+🚀 SYNCING REALITY CHECK WITH PRODUCTION MODELS: [365, 30, 1]
+============================================================
+
+--- Syncing 365-Day Horizon ---
+✅ 365d: BaseDate=2025-12-19, Today=$47,160, Pred=$66,416
+
+--- Syncing 30-Day Horizon ---
+✅ 30d: BaseDate=2026-11-19, Today=$47,160, Pred=$60,703
+
+--- Syncing 1-Day Horizon ---
+✅ 1d: BaseDate=2026-12-18, Today=$47,160, Pred=$45,416
+
+🚀 Reality Check synced with production models successfully.
+✅ Daily run finished at Sat Dec 19 18:30:03 UTC 2026
+============================================================
+Step TF: Transformer retrain sync
+2026-12-19 18:30:05,424 - INFO - Loaded configuration from /home/runner/work/btc_forecast/btc_forecast/config/config.yaml
+============================================================
+🚀 TRAINING TRANSFORMER MODELS FOR ALL HORIZONS
+Horizons: [1, 2, 3, 5, 7, 15, 30, 60, 90, 180, 365]
+============================================================
+
+Training for Horizon: 1 days...
+  📊 Hold-out val (2025-01-01~2026-12-18, n=717): R²=-0.565, dir=50.3%
+✅ 1d Production Model Trained (15 ep). Loss: 0.001279
+
+Training for Horizon: 2 days...
+  📊 Hold-out val (2025-01-01~2026-12-17, n=716): R²=-0.199, dir=51.2%
+✅ 2d Production Model Trained (15 ep). Loss: 0.001839
+
+Training for Horizon: 3 days...
+  📊 Hold-out val (2025-01-01~2026-12-16, n=715): R²=-0.150, dir=51.3%
+✅ 3d Production Model Trained (14 ep). Loss: 0.002592
+
+Training for Horizon: 5 days...
+  📊 Hold-out val (2025-01-01~2026-12-14, n=713): R²=-0.139, dir=51.6%
+✅ 5d Production Model Trained (15 ep). Loss: 0.003634
+
+Training for Horizon: 7 days...
+  📊 Hold-out val (2025-01-01~2026-12-12, n=711): R²=-0.145, dir=52.5%
+✅ 7d Production Model Trained (14 ep). Loss: 0.004980
+
+Training for Horizon: 15 days...
+  📊 Hold-out val (2025-01-01~2026-12-04, n=703): R²=-0.315, dir=55.8%
+✅ 15d Production Model Trained (12 ep). Loss: 0.009858
+
+Training for Horizon: 30 days...
+  📊 Hold-out val (2025-01-01~2026-11-19, n=688): R²=-0.486, dir=57.1%
+✅ 30d Production Model Trained (3 ep). Loss: 0.024222
+
+Training for Horizon: 60 days...
+  📊 Hold-out val (2025-01-01~2026-10-20, n=658): R²=-0.436, dir=59.5%
+✅ 60d Production Model Trained (2 ep). Loss: 0.046810
+
+Training for Horizon: 90 days...
+  📊 Hold-out val (2025-01-01~2026-09-20, n=628): R²=-0.646, dir=55.6%
+✅ 90d Production Model Trained (1 ep). Loss: 0.083541
+
+Training for Horizon: 180 days...
+  📊 Hold-out val (2025-01-01~2026-06-22, n=538): R²=-0.624, dir=60.5%
+✅ 180d Production Model Trained (1 ep). Loss: 0.155794
+
+Training for Horizon: 365 days...
+  📊 Hold-out val (2025-01-01~2025-12-19, n=353): R²=-10.546, dir=99.4%
+✅ 365d Production Model Trained (4 ep). Loss: 0.105977
+
+🎉 All Transformer models trained and saved.
+✅ Transformer retrain completed at Sat Dec 19 19:01:44 UTC 2026
+Step RC: Reality Check sync
+2026-12-19 19:01:44,684 - INFO - Loaded configuration from /home/runner/work/btc_forecast/btc_forecast/config/config.yaml
+============================================================
+🚀 SYNCING REALITY CHECK WITH PRODUCTION MODELS: [365, 30, 1]
+============================================================
+
+--- Syncing 365-Day Horizon ---
+✅ 365d: BaseDate=2025-12-19, Today=$47,160, Pred=$66,416
+
+--- Syncing 30-Day Horizon ---
+✅ 30d: BaseDate=2026-11-19, Today=$47,160, Pred=$60,703
+
+--- Syncing 1-Day Horizon ---
+✅ 1d: BaseDate=2026-12-18, Today=$47,160, Pred=$45,416
+
+🚀 Reality Check synced with production models successfully.
+✅ Scheduled run completed successfully at Sat Dec 19 19:01:46 UTC 2026
