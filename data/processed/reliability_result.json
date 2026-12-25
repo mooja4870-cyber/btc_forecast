@@ -1,12 +1,12 @@
 {
   "365": {
-    "cutoff_date": "2025-12-24",
-    "target_date": "2026-12-24",
-    "price_at_cutoff": 87611.9609375,
-    "actual_price_today": 48325.05078125,
-    "predicted_price_today": 69320.86717854557,
-    "error_pct": 43.44706535816387,
-    "multiplier": 1.4344706535816387,
+    "cutoff_date": "2025-12-25",
+    "target_date": "2026-12-25",
+    "price_at_cutoff": 87234.7421875,
+    "actual_price_today": 49394.28125,
+    "predicted_price_today": 65474.09813559878,
+    "error_pct": 32.55400519791708,
+    "multiplier": 1.325540051979171,
     "passed": true,
     "model_horizon_used": 365,
     "model_phase_used": 6,
@@ -18,13 +18,13 @@
     "calibration_bias_used": null
   },
   "30": {
-    "cutoff_date": "2026-11-24",
-    "target_date": "2026-12-24",
-    "price_at_cutoff": 59747.765625,
-    "actual_price_today": 48325.05078125,
-    "predicted_price_today": 62783.43968944952,
-    "error_pct": 29.919035105927588,
-    "multiplier": 1.299190351059276,
+    "cutoff_date": "2026-11-25",
+    "target_date": "2026-12-25",
+    "price_at_cutoff": 60378.19921875,
+    "actual_price_today": 49394.28125,
+    "predicted_price_today": 63103.03643306423,
+    "error_pct": 27.753729452362936,
+    "multiplier": 1.2775372945236294,
     "passed": true,
     "model_horizon_used": 30,
     "model_phase_used": 6,
@@ -36,13 +36,13 @@
     "calibration_bias_used": null
   },
   "1": {
-    "cutoff_date": "2026-12-23",
-    "target_date": "2026-12-24",
-    "price_at_cutoff": 46998.78515625,
-    "actual_price_today": 48325.05078125,
-    "predicted_price_today": 47251.5091922311,
-    "error_pct": 2.22150121244246,
-    "multiplier": 0.9777849878755754,
+    "cutoff_date": "2026-12-24",
+    "target_date": "2026-12-25",
+    "price_at_cutoff": 49187.49609375,
+    "actual_price_today": 49394.28125,
+    "predicted_price_today": 49960.0805450048,
+    "error_pct": 1.1454753074371322,
+    "multiplier": 1.0114547530743714,
     "passed": true,
     "model_horizon_used": 1,
     "model_phase_used": 6,
@@ -54,8 +54,8 @@
     "calibration_bias_used": null
   },
   "_meta": {
-    "recomputed_at": "2026-12-25T05:49:46.957737",
-    "data_last_timestamp": "2026-12-24T00:00:00",
+    "recomputed_at": "2026-12-26T05:37:23.761905",
+    "data_last_timestamp": "2026-12-25T00:00:00",
     "production_phase": 6
   }
 }
